@@ -1,0 +1,63 @@
+name: digest
+# GitHub cron is UTC and can start late. Four early tries; the guard in radar/digest.py sends once per
+# America/New_York day on the first run at or after 3am ET, so EST/EDT (switch: March 14, 2027) needs no edit.
+#   08:40 UTC = 3:40 EST / 4:40 EDT   09:10 UTC = 4:10 EST / 5:10 EDT
+#   09:40 UTC = 4:40 EST / 5:40 EDT   10:20 UTC = 5:20 EST / 6:20 EDT (late safety net)
+on:
+  schedule:
+    - cron: "40 8 * * *"
+    - cron: "10 9 * * *"
+    - cron: "40 9 * * *"
+    - cron: "20 10 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Send even if today's digest was already sent"
+        type: boolean
+        default: false
+concurrency:
+  group: radar-state
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  digest:
+    # Schedules stay off until you approve the sample digest: set repo variable RADAR_ENABLED=true.
+    if: github.event_name != 'schedule' || vars.RADAR_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    env:
+      RADAR_EMAIL: ${{ vars.RADAR_EMAIL }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_private.py
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: scripts/state.sh pull
+      - name: Skip quickly if already sent today
+        id: guard
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          from radar import db, digest
+          ok, why = digest.should_send(db.connect())
+          print(f"send={'true' if ok else 'false'}")
+          PY
+      - name: Fresh poll + classify + advise
+        if: steps.guard.outputs.send == 'true' || inputs.force
+        run: python -m radar run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      - name: Build and send digest
+        if: steps.guard.outputs.send == 'true' || inputs.force
+        run: python -m radar digest ${{ inputs.force && '--force' || '--send' }}
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      - run: scripts/state.sh push
+        if: always() && (steps.guard.outputs.send == 'true' || inputs.force)
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: actions/upload-artifact@v4
+        if: always() && (steps.guard.outputs.send == 'true' || inputs.force)
+        with: { name: daily-csv, path: out/job_radar_*.csv, retention-days: 90, if-no-files-found: ignore }

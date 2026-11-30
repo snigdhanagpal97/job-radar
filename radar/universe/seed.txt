@@ -1,0 +1,793 @@
+# Company universe seed. One per line: Name | industry | domain | ATS hint (optional) | tags (optional)
+# Hints are guesses that `python -m radar detect` verifies; wrong hints fall back to auto-detection.
+# Hint formats: gh:token  lever:token  ashby:token  sr:token  workable:token  wd:host/tenant/site
+#               oracle:host#site  custom:amazon|google|apple|tiktok  eightfold:host#domain
+# Tags: sanity = must poll successfully; applied = already applied there; mba = known MBA intern recruiter
+# Sources for this list: Fortune 500 companies known to hire MBA interns, MBA summer employer lists
+# (Darden, Ross, Fuqua, Tepper, Foster, Haas, Anderson, as remembered; verify
+# against current reports), large H-1B sponsors,.
+
+# --- Large employers ---
+Activision Blizzard | media_gaming | activisionblizzard.com | wd:activision.wd1.myworkdayjobs.com/activision/External | mba
+Adobe | tech | adobe.com | wd:adobe.wd5.myworkdayjobs.com/adobe/external_experienced | mba
+Airbnb | travel | airbnb.com | gh:airbnb | mba
+Amazon | tech | amazon.com | custom:amazon | mba
+Amgen | healthcare | amgen.com | wd:amgen.wd1.myworkdayjobs.com/amgen/Careers | mba
+Apple | tech | apple.com | custom:apple | mba
+Bimbo Bakeries USA | cpg | bimbobakeriesusa.com | | 
+Blizzard Entertainment | media_gaming | blizzard.com | sitemap-hint:careers.blizzard.com | mba
+C3 AI | tech | c3.ai | gh:c3iot | mba
+Chewy | retail | chewy.com | wd:chewy.wd5.myworkdayjobs.com/chewy/Chewy | 
+Cisco | tech | cisco.com | wd:cisco.wd5.myworkdayjobs.com/cisco/Cisco_Careers | mba
+Cloudflare | tech | cloudflare.com | gh:cloudflare | 
+CrowdStrike | tech | crowdstrike.com | wd:crowdstrike.wd5.myworkdayjobs.com/crowdstrike/crowdstrikecareers | 
+Cummins | industrial | cummins.com | | mba
+Databricks | tech | databricks.com | gh:databricks | 
+DoorDash | tech | doordash.com | gh:doordashusa | mba
+Duolingo | tech | duolingo.com | gh:duolingo | 
+Electronic Arts | media_gaming | ea.com | wd:ea.wd1.myworkdayjobs.com/ea/EA_External_Careers | mba
+Emerson | industrial | emerson.com | wd:emerson.wd5.myworkdayjobs.com/emerson/Emerson_Careers | mba
+Epic Games | media_gaming | epicgames.com | gh:epicgames | 
+FedEx | logistics | fedex.com | | mba
+GoFundMe | tech | gofundme.com | gh:gofundme | 
+Google | tech | google.com | custom:google | mba
+Kraft Heinz | cpg | kraftheinzcompany.com | wd:kraftheinz.wd1.myworkdayjobs.com/kraftheinz/KraftHeinz_Careers | mba
+Lumen | telecom | lumen.com | wd:lumen.wd5.myworkdayjobs.com/lumen/External | 
+Macy's | retail | macysinc.com | | mba
+Microsoft | tech | microsoft.com | eightfold:apply.careers.microsoft.com#microsoft.com | mba
+Netflix | media_gaming | netflix.com | eightfold:explore.jobs.netflix.net#netflix.com | 
+Nordstrom | retail | nordstrom.com | | mba
+NVIDIA | tech | nvidia.com | wd:nvidia.wd5.myworkdayjobs.com/nvidia/NVIDIAExternalCareerSite | mba
+Pinterest | tech | pinterest.com | gh:pinterest | 
+Salesforce | tech | salesforce.com | wd:salesforce.wd12.myworkdayjobs.com/salesforce/External_Career_Site | mba
+Sephora | retail | sephora.com | | mba
+ServiceNow | tech | servicenow.com | sr:ServiceNow | mba
+Solenis | industrial | solenis.com | | 
+Target | retail | target.com | wd:target.wd5.myworkdayjobs.com/target/targetcareers | mba
+TikTok | media_gaming | tiktok.com | custom:tiktok | mba
+Uber | tech | uber.com | none:no-public-api | mba
+Walmart | retail | walmart.com | wd:walmart.wd5.myworkdayjobs.com/walmart/WalmartExternal | mba
+Wayfair | retail | wayfair.com | gh:wayfair | mba
+
+# --- Tech: big and mid-cap ---
+Meta | tech | meta.com | none:no-public-api | mba
+Intuit | tech | intuit.com | wd:intuit.wd1.myworkdayjobs.com/intuit/Intuit | mba
+Oracle | tech | oracle.com | | mba
+IBM | tech | ibm.com | | mba
+Intel | tech | intel.com | wd:intel.wd1.myworkdayjobs.com/intel/External | mba
+Dell Technologies | tech | dell.com | wd:dell.wd1.myworkdayjobs.com/dell/External | mba
+HP Inc | tech | hp.com | wd:hp.wd5.myworkdayjobs.com/hp/ExternalCareerSite | mba
+Hewlett Packard Enterprise | tech | hpe.com | wd:hpe.wd5.myworkdayjobs.com/hpe/Jobsathpe | mba
+Qualcomm | tech | qualcomm.com | wd:qualcomm.wd5.myworkdayjobs.com/qualcomm/External | mba
+AMD | tech | amd.com | wd:amd.wd1.myworkdayjobs.com/amd/External | mba
+Micron | tech | micron.com | wd:micron.wd1.myworkdayjobs.com/micron/External | mba
+Applied Materials | tech | appliedmaterials.com | wd:amat.wd1.myworkdayjobs.com/amat/External | mba
+Broadcom | tech | broadcom.com | wd:broadcom.wd1.myworkdayjobs.com/broadcom/External_Career |
+Workday | tech | workday.com | wd:workday.wd5.myworkdayjobs.com/workday/Workday | mba
+Autodesk | tech | autodesk.com | wd:autodesk.wd1.myworkdayjobs.com/autodesk/Ext | mba
+PayPal | finserv | paypal.com | wd:paypal.wd1.myworkdayjobs.com/paypal/jobs | mba
+eBay | tech | ebay.com | wd:ebay.wd5.myworkdayjobs.com/ebay/apply | mba
+Block | finserv | block.xyz | gh:block | mba
+Stripe | finserv | stripe.com | gh:stripe | mba
+LinkedIn | tech | linkedin.com | eightfold:apply.careers.microsoft.com#microsoft.com | mba
+Snap | tech | snap.com | wd:snapchat.wd1.myworkdayjobs.com/snapchat/snap | mba
+Reddit | tech | reddit.com | gh:reddit |
+Discord | tech | discord.com | gh:discord |
+Dropbox | tech | dropbox.com | gh:dropbox | mba
+Lyft | tech | lyft.com | gh:lyft | mba
+Instacart | tech | instacart.com | gh:instacart | mba
+Robinhood | finserv | robinhood.com | gh:robinhood | mba
+Coinbase | finserv | coinbase.com | gh:coinbase | mba
+Roblox | media_gaming | roblox.com | gh:roblox | mba
+Spotify | media_gaming | spotify.com | lever:spotify | mba
+Zillow | tech | zillow.com | wd:zillow.wd5.myworkdayjobs.com/zillow/Zillow_Group_External | mba
+Expedia Group | travel | expediagroup.com | | mba
+Booking Holdings | travel | bookingholdings.com | |
+Tripadvisor | travel | tripadvisor.com | gh:tripadvisor |
+Etsy | retail | etsy.com | gh:etsy | mba
+Figma | tech | figma.com | gh:figma | mba
+Notion | tech | notion.so | ashby:notion |
+Ramp | finserv | ramp.com | ashby:ramp | mba
+Brex | finserv | brex.com | gh:brex |
+Plaid | finserv | plaid.com | lever:plaid |
+Chime | finserv | chime.com | gh:chime | mba
+Affirm | finserv | affirm.com | gh:affirm | mba
+SoFi | finserv | sofi.com | gh:sofi |
+Okta | tech | okta.com | gh:okta |
+Datadog | tech | datadoghq.com | gh:datadog |
+MongoDB | tech | mongodb.com | gh:mongodb |
+Snowflake | tech | snowflake.com | ashby:snowflake | mba
+Palantir | tech | palantir.com | lever:palantir |
+Twilio | tech | twilio.com | gh:twilio |
+Zoom | tech | zoom.us | wd:zoom.wd5.myworkdayjobs.com/zoom/Zoom | mba
+DocuSign | tech | docusign.com | |
+Atlassian | tech | atlassian.com | lever:atlassian |
+HubSpot | tech | hubspot.com | gh:hubspot | mba
+Asana | tech | asana.com | gh:asana |
+Box | tech | box.com | gh:boxinc |
+Samsara | tech | samsara.com | gh:samsara |
+Toast | tech | toasttab.com | gh:toast |
+Klaviyo | tech | klaviyo.com | gh:klaviyo |
+Gusto | tech | gusto.com | gh:gusto |
+Rippling | tech | rippling.com | ashby:rippling |
+Carta | finserv | carta.com | gh:carta |
+Faire | retail | faire.com | gh:faire |
+Flexport | logistics | flexport.com | gh:flexport | mba
+Scale AI | tech | scale.com | gh:scaleai |
+OpenAI | tech | openai.com | ashby:openai |
+Anthropic | tech | anthropic.com | gh:anthropic |
+Waymo | tech | waymo.com | gh:waymo |
+Nuro | tech | nuro.ai | gh:nuro |
+Tesla | industrial | tesla.com | | mba
+Rivian | industrial | rivian.com | | mba
+Lucid Motors | industrial | lucidmotors.com | |
+SpaceX | industrial | spacex.com | gh:spacex |
+Anduril | industrial | anduril.com | gh:andurilindustries |
+Peloton | retail | onepeloton.com | gh:peloton |
+Squarespace | tech | squarespace.com | gh:squarespace |
+Wix | tech | wix.com | |
+Shopify | tech | shopify.com | | mba
+Grubhub | tech | grubhub.com | |
+Gopuff | retail | gopuff.com | |
+Zocdoc | healthcare | zocdoc.com | gh:zocdoc |
+Oscar Health | healthcare | hioscar.com | gh:oscar |
+Carvana | retail | carvana.com | |
+Opendoor | tech | opendoor.com | gh:opendoor |
+Airtable | tech | airtable.com | gh:airtable |
+Canva | tech | canva.com | sr:Canva |
+Grammarly | tech | grammarly.com | gh:grammarly |
+Yelp | tech | yelp.com | |
+Nextdoor | tech | nextdoor.com | gh:nextdoor |
+Twitch | media_gaming | twitch.tv | custom:amazon |
+Riot Games | media_gaming | riotgames.com | gh:riotgames | mba
+Take-Two Interactive | media_gaming | take2games.com | |
+Unity | media_gaming | unity.com | gh:unity3d |
+Nintendo of America | media_gaming | nintendo.com | |
+Sony Interactive Entertainment | media_gaming | sie.com | gh:sonyinteractiveentertainmentglobal |
+Valve | media_gaming | valvesoftware.com | |
+Zynga | media_gaming | zynga.com | |
+Bumble | tech | bumble.com | |
+Match Group | tech | mtch.com | |
+Indeed | tech | indeed.com | |
+Glassdoor | tech | glassdoor.com | |
+Credit Karma | finserv | creditkarma.com | wd:intuit.wd1.myworkdayjobs.com/intuit/Intuit |
+NerdWallet | finserv | nerdwallet.com | gh:nerdwallet |
+Thumbtack | tech | thumbtack.com | gh:thumbtack |
+Poshmark | retail | poshmark.com | |
+StubHub | media_gaming | stubhub.com | |
+Ticketmaster | media_gaming | livenation.com | |
+Strava | tech | strava.com | gh:strava |
+Calm | healthcare | calm.com | |
+Headspace | healthcare | headspace.com | gh:hs |
+Hims & Hers | healthcare | forhims.com | ashby:hims-and-hers |
+Ro | healthcare | ro.co | |
+Verily | healthcare | verily.com | gh:verily |
+Illumina | healthcare | illumina.com | wd:illumina.wd1.myworkdayjobs.com/illumina/illumina-careers |
+Intuitive Surgical | healthcare | intuitive.com | wd:intuitive.wd1.myworkdayjobs.com/intuitive/Intuitive |
+Genentech | healthcare | gene.com | |
+Gilead Sciences | healthcare | gilead.com | wd:gilead.wd1.myworkdayjobs.com/gileadcareers/gileadcareers | mba
+Twitter X | tech | x.com | |
+Pure Storage | tech | purestorage.com | gh:purestorage |
+Nutanix | tech | nutanix.com | |
+Palo Alto Networks | tech | paloaltonetworks.com | | mba
+Fortinet | tech | fortinet.com | |
+Zscaler | tech | zscaler.com | gh:zscaler |
+Arista Networks | tech | arista.com | |
+Juniper Networks | tech | juniper.net | |
+Western Digital | tech | westerndigital.com | |
+Seagate | tech | seagate.com | |
+Texas Instruments | tech | ti.com | | mba
+Analog Devices | tech | analog.com | |
+Lam Research | tech | lamresearch.com | |
+KLA | tech | kla.com | |
+Synopsys | tech | synopsys.com | |
+Cadence | tech | cadence.com | |
+Akamai | tech | akamai.com | |
+Equinix | tech | equinix.com | |
+GoDaddy | tech | godaddy.com | |
+Grab US | tech | grab.com | |
+Bloomberg | media_gaming | bloomberg.com | | mba
+Thomson Reuters | media_gaming | thomsonreuters.com | |
+Gartner | tech | gartner.com | |
+Accenture | consulting | accenture.com | | mba
+Capgemini | consulting | capgemini.com | |
+SAP | tech | sap.com | | mba
+Siemens | industrial | siemens.com | | mba
+Samsung Electronics America | tech | samsung.com | | mba
+Philips | healthcare | philips.com | |
+Visa | finserv | visa.com | sr:Visa | mba
+Mastercard | finserv | mastercard.com | wd:mastercard.wd1.myworkdayjobs.com/mastercard/CorporateCareers | mba
+American Express | finserv | americanexpress.com | | mba
+Capital One | finserv | capitalone.com | wd:capitalone.wd12.myworkdayjobs.com/capitalone/Capital_One | mba
+Discover Financial | finserv | discover.com | |
+Synchrony | finserv | synchrony.com | |
+Fidelity Investments | finserv | fidelity.com | | mba
+Charles Schwab | finserv | schwab.com | |
+Vanguard | finserv | vanguard.com | |
+BlackRock | finserv | blackrock.com | |
+JPMorgan Chase | finserv | jpmorganchase.com | oracle:jpmc.fa.oraclecloud.com#CX_1001 | mba
+Bank of America | finserv | bankofamerica.com | | mba
+Wells Fargo | finserv | wellsfargo.com | | mba
+Citi | finserv | citi.com | | mba
+Goldman Sachs | finserv | goldmansachs.com | | mba
+Morgan Stanley | finserv | morganstanley.com | |
+US Bancorp | finserv | usbank.com | | mba
+PNC | finserv | pnc.com | | mba
+Truist | finserv | truist.com | | mba
+Ally Financial | finserv | ally.com | |
+Intuit Mailchimp | tech | mailchimp.com | |
+Fiserv | finserv | fiserv.com | |
+FIS | finserv | fisglobal.com | |
+Global Payments | finserv | globalpayments.com | |
+State Farm | finserv | statefarm.com | |
+Progressive | finserv | progressive.com | |
+Allstate | finserv | allstate.com | |
+USAA | finserv | usaa.com | | mba
+Liberty Mutual | finserv | libertymutual.com | | mba
+Travelers | finserv | travelers.com | |
+MetLife | finserv | metlife.com | |
+Prudential Financial | finserv | prudential.com | |
+Northwestern Mutual | finserv | northwesternmutual.com | |
+Nationwide | finserv | nationwide.com | |
+Lincoln Financial | finserv | lfg.com | |
+Principal Financial | finserv | principal.com | |
+Moody's | finserv | moodys.com | |
+S&P Global | finserv | spglobal.com | |
+Intercontinental Exchange | finserv | ice.com | |
+Nasdaq | finserv | nasdaq.com | |
+
+# --- Retail and e-commerce ---
+Costco | retail | costco.com | |
+Kroger | retail | kroger.com | | mba
+Home Depot | retail | homedepot.com | | mba
+Lowe's | retail | lowes.com | | mba
+Best Buy | retail | bestbuy.com | | mba
+CVS Health | healthcare | cvshealth.com | | mba
+Walgreens | healthcare | walgreens.com | | mba
+Albertsons | retail | albertsons.com | | mba
+Publix | retail | publix.com | |
+H-E-B | retail | heb.com | | mba
+Dollar General | retail | dollargeneral.com | |
+Dollar Tree | retail | dollartree.com | |
+TJX Companies | retail | tjx.com | | mba
+Ross Stores | retail | rossstores.com | |
+Gap Inc | retail | gapinc.com | | mba
+Levi Strauss | retail | levistrauss.com | | mba
+Nike | retail | nike.com | wd:nike.wd1.myworkdayjobs.com/nike/nke | mba
+Adidas US | retail | adidas.com | |
+Lululemon | retail | lululemon.com | | mba
+Ulta Beauty | retail | ulta.com | |
+Williams-Sonoma | retail | williams-sonomainc.com | | mba
+RH | retail | rh.com | |
+Kohl's | retail | kohls.com | |
+Dick's Sporting Goods | retail | dickssportinggoods.com | | mba
+Tractor Supply | retail | tractorsupply.com | |
+AutoZone | retail | autozone.com | |
+O'Reilly Auto Parts | retail | oreillyauto.com | |
+Petco | retail | petco.com | |
+PetSmart | retail | petsmart.com | |
+Bath & Body Works | retail | bbwinc.com | |
+Victoria's Secret | retail | victoriassecret.com | |
+American Eagle Outfitters | retail | ae.com | |
+Abercrombie & Fitch | retail | abercrombie.com | |
+Urban Outfitters | retail | urbn.com | |
+Tapestry | retail | tapestry.com | | mba
+Ralph Lauren | retail | ralphlauren.com | |
+PVH | retail | pvh.com | |
+VF Corporation | retail | vfc.com | |
+Skechers | retail | skechers.com | |
+Under Armour | retail | underarmour.com | |
+Foot Locker | retail | footlocker.com | |
+Burlington | retail | burlington.com | |
+Five Below | retail | fivebelow.com | |
+Michaels | retail | michaels.com | |
+Bed Bath and Beyond (Overstock) | retail | bedbathandbeyond.com | |
+REI | retail | rei.com | | mba
+Patagonia | retail | patagonia.com | |
+Warby Parker | retail | warbyparker.com | gh:warbyparker |
+Sweetgreen | retail | sweetgreen.com | gh:sweetgreen |
+Starbucks | retail | starbucks.com | | mba
+McDonald's | retail | mcdonalds.com | | mba
+Chipotle | retail | chipotle.com | | mba
+Yum! Brands | retail | yum.com | | mba
+Darden Restaurants | retail | darden.com | |
+Domino's | retail | dominos.com | |
+Restaurant Brands International | retail | rbi.com | |
+Inspire Brands | retail | inspirebrands.com | |
+Wendy's | retail | wendys.com | |
+Panera Bread | retail | panerabread.com | |
+Dutch Bros | retail | dutchbros.com | |
+QVC Group | retail | qurateretailgroup.com | |
+Stitch Fix | retail | stitchfix.com | gh:stitchfix |
+Rent the Runway | retail | renttherunway.com | gh:renttherunway |
+ThredUp | retail | thredup.com | |
+Revolve | retail | revolve.com | |
+Fanatics | retail | fanaticsinc.com | |
+Dick Clark Productions | media_gaming | dickclark.com | |
+
+# --- CPG / food & beverage ---
+Procter & Gamble | cpg | pg.com | | mba
+PepsiCo | cpg | pepsico.com | | mba
+Coca-Cola | cpg | coca-colacompany.com | wd:coke.wd1.myworkdayjobs.com/coke/coca-cola-careers | mba
+Unilever | cpg | unilever.com | | mba
+Nestle USA | cpg | nestleusa.com | | mba
+General Mills | cpg | generalmills.com | wd:generalmills.wd5.myworkdayjobs.com/generalmills/General_Mills_Careers | mba
+Kellanova | cpg | kellanova.com | | mba
+WK Kellogg Co | cpg | wkkellogg.com | |
+Mondelez International | cpg | mondelezinternational.com | | mba
+Mars | cpg | mars.com | | mba
+Hershey | cpg | thehersheycompany.com | | mba
+Colgate-Palmolive | cpg | colgatepalmolive.com | | mba
+Kimberly-Clark | cpg | kimberly-clark.com | | mba
+Clorox | cpg | thecloroxcompany.com | | mba
+Church & Dwight | cpg | churchdwight.com | |
+Estee Lauder | cpg | elcompanies.com | | mba
+L'Oreal USA | cpg | loreal.com | | mba
+Johnson & Johnson | healthcare | jnj.com | wd:jj.wd5.myworkdayjobs.com/jj/JJ | mba
+Kenvue | cpg | kenvue.com | wd:kenvue.wd1.myworkdayjobs.com/kenvue/KenvueCareers | mba
+Haleon | cpg | haleon.com | |
+Conagra Brands | cpg | conagrabrands.com | | mba
+Campbell's | cpg | campbellsoupcompany.com | | mba
+J.M. Smucker | cpg | jmsmucker.com | | mba
+Hormel Foods | cpg | hormelfoods.com | |
+Tyson Foods | cpg | tysonfoods.com | | mba
+Kraft Heinz Not Co | cpg | thenotcompany.com | |
+McCormick | cpg | mccormick.com | |
+Post Holdings | cpg | postholdings.com | |
+Keurig Dr Pepper | cpg | keurigdrpepper.com | | mba
+Constellation Brands | cpg | cbrands.com | | mba
+Molson Coors | cpg | molsoncoors.com | | mba
+Anheuser-Busch | cpg | anheuser-busch.com | | mba
+Diageo North America | cpg | diageo.com | |
+Brown-Forman | cpg | brown-forman.com | |
+Boston Beer | cpg | bostonbeer.com | |
+Monster Beverage | cpg | monsterbevcorp.com | |
+Celsius | cpg | celsiusholdingsinc.com | |
+Danone North America | cpg | danonenorthamerica.com | |
+Ferrero North America | cpg | ferrero.com | |
+Land O'Lakes | cpg | landolakesinc.com | | mba
+Cargill | cpg | cargill.com | | mba
+ADM | cpg | adm.com | |
+Bunge | cpg | bunge.com | |
+Sysco | logistics | sysco.com | |
+US Foods | logistics | usfoods.com | |
+Newell Brands | cpg | newellbrands.com | |
+Spectrum Brands | cpg | spectrumbrands.com | |
+Energizer | cpg | energizerholdings.com | |
+Edgewell | cpg | edgewell.com | |
+Reynolds Consumer Products | cpg | reynoldsconsumerproducts.com | |
+SC Johnson | cpg | scjohnson.com | | mba
+Henkel | cpg | henkel.com | |
+Reckitt | cpg | reckitt.com | |
+Coty | cpg | coty.com | |
+e.l.f. Beauty | cpg | elfbeauty.com | |
+Olaplex | cpg | olaplex.com | |
+Hasbro | cpg | hasbro.com | |
+Mattel | cpg | mattel.com | | mba
+Spin Master | cpg | spinmaster.com | |
+Whirlpool | industrial | whirlpoolcorp.com | | mba
+Weber | cpg | weber.com | |
+YETI | cpg | yeti.com | |
+Stanley Black & Decker | industrial | stanleyblackanddecker.com | | mba
+Ecolab | industrial | ecolab.com | | mba
+Chobani | cpg | chobani.com | |
+Oatly | cpg | oatly.com | |
+Beyond Meat | cpg | beyondmeat.com | |
+Impossible Foods | cpg | impossiblefoods.com | gh:impossiblefoods |
+Kind (Mars) | cpg | kindsnacks.com | |
+Dole | cpg | dole.com | |
+Del Monte Foods | cpg | delmontefoods.com | |
+Flowers Foods | cpg | flowersfoods.com | |
+Grupo Bimbo | cpg | grupobimbo.com | |
+
+# --- Healthcare, biotech, pharma, medtech ---
+Pfizer | healthcare | pfizer.com | | mba
+Merck | healthcare | merck.com | | mba
+Eli Lilly | healthcare | lilly.com | | mba
+AbbVie | healthcare | abbvie.com | | mba
+Bristol Myers Squibb | healthcare | bms.com | | mba
+Novartis | healthcare | novartis.com | | mba
+Sanofi | healthcare | sanofi.com | | mba
+AstraZeneca | healthcare | astrazeneca.com | | mba
+GSK | healthcare | gsk.com | | mba
+Regeneron | healthcare | regeneron.com | | mba
+Vertex Pharmaceuticals | healthcare | vrtx.com | | mba
+Biogen | healthcare | biogen.com | | mba
+Moderna | healthcare | modernatx.com | | mba
+Novo Nordisk | healthcare | novonordisk-us.com | | mba
+Bayer | healthcare | bayer.com | | mba
+Takeda | healthcare | takeda.com | | mba
+Boehringer Ingelheim | healthcare | boehringer-ingelheim.com | | mba
+Astellas | healthcare | astellas.com | |
+Daiichi Sankyo | healthcare | daiichisankyo.com | |
+Otsuka | healthcare | otsuka-us.com | |
+Teva | healthcare | tevausa.com | |
+Viatris | healthcare | viatris.com | |
+Zoetis | healthcare | zoetis.com | | mba
+Elanco | healthcare | elanco.com | |
+Alnylam | healthcare | alnylam.com | |
+BioMarin | healthcare | biomarin.com | |
+Incyte | healthcare | incyte.com | |
+Jazz Pharmaceuticals | healthcare | jazzpharma.com | |
+Insmed | healthcare | insmed.com | |
+Exelixis | healthcare | exelixis.com | |
+Abbott | healthcare | abbott.com | | mba
+Medtronic | healthcare | medtronic.com | | mba
+Boston Scientific | healthcare | bostonscientific.com | | mba
+Stryker | healthcare | stryker.com | | mba
+Becton Dickinson | healthcare | bd.com | | mba
+Baxter | healthcare | baxter.com | | mba
+Edwards Lifesciences | healthcare | edwards.com | | mba
+Zimmer Biomet | healthcare | zimmerbiomet.com | |
+GE HealthCare | healthcare | gehealthcare.com | | mba
+Thermo Fisher Scientific | healthcare | thermofisher.com | | mba
+Danaher | healthcare | danaher.com | | mba
+Agilent | healthcare | agilent.com | |
+Hologic | healthcare | hologic.com | |
+ResMed | healthcare | resmed.com | |
+Dexcom | healthcare | dexcom.com | |
+Insulet | healthcare | insulet.com | |
+Align Technology | healthcare | aligntech.com | |
+Cardinal Health | healthcare | cardinalhealth.com | | mba
+McKesson | healthcare | mckesson.com | | mba
+Cencora | healthcare | cencora.com | | mba
+UnitedHealth Group | healthcare | unitedhealthgroup.com | | mba
+Optum | healthcare | optum.com | | mba
+Elevance Health | healthcare | elevancehealth.com | | mba
+Cigna | healthcare | thecignagroup.com | | mba
+Humana | healthcare | humana.com | | mba
+Centene | healthcare | centene.com | |
+Kaiser Permanente | healthcare | kaiserpermanente.org | | mba
+HCA Healthcare | healthcare | hcahealthcare.com | | mba
+Tenet Healthcare | healthcare | tenethealth.com | |
+Mayo Clinic | healthcare | mayoclinic.org | |
+Cleveland Clinic | healthcare | clevelandclinic.org | |
+Providence | healthcare | providence.org | |
+Labcorp | healthcare | labcorp.com | |
+Quest Diagnostics | healthcare | questdiagnostics.com | |
+IQVIA | healthcare | iqvia.com | | mba
+Veeva Systems | healthcare | veeva.com | lever:veeva |
+Epic Systems | healthcare | epic.com | |
+Cerner Oracle Health | healthcare | oracle.com | |
+Teladoc | healthcare | teladochealth.com | |
+GoodRx | healthcare | goodrx.com | |
+Flatiron Health | healthcare | flatiron.com | gh:flatironhealth |
+Tempus | healthcare | tempus.com | gh:tempus |
+23andMe | healthcare | 23andme.com | |
+Grail | healthcare | grail.com | gh:grail |
+Natera | healthcare | natera.com | gh:natera |
+Exact Sciences | healthcare | exactsciences.com | |
+Owens & Minor | healthcare | owens-minor.com | |
+Henry Schein | healthcare | henryschein.com | |
+Solventum | healthcare | solventum.com | |
+
+# --- Industrials, manufacturing, energy, materials ---
+General Electric Aerospace | industrial | geaerospace.com | | mba
+GE Vernova | industrial | gevernova.com | | mba
+Honeywell | industrial | honeywell.com | | mba
+3M | industrial | 3m.com | wd:3m.wd1.myworkdayjobs.com/3m/Search | mba
+Caterpillar | industrial | caterpillar.com | | mba
+Deere & Company | industrial | deere.com | | mba
+Boeing | industrial | boeing.com | | mba
+Lockheed Martin | industrial | lockheedmartin.com | |
+RTX | industrial | rtx.com | | mba
+Northrop Grumman | industrial | northropgrumman.com | |
+General Dynamics | industrial | gd.com | |
+L3Harris | industrial | l3harris.com | |
+Textron | industrial | textron.com | |
+Eaton | industrial | eaton.com | | mba
+Parker Hannifin | industrial | parker.com | | mba
+Illinois Tool Works | industrial | itw.com | | mba
+Rockwell Automation | industrial | rockwellautomation.com | | mba
+Johnson Controls | industrial | johnsoncontrols.com | | mba
+Carrier | industrial | carrier.com | | mba
+Trane Technologies | industrial | tranetechnologies.com | | mba
+Otis | industrial | otis.com | |
+Dover | industrial | dovercorporation.com | |
+Fortive | industrial | fortive.com | |
+Ingersoll Rand | industrial | irco.com | |
+Xylem | industrial | xylem.com | |
+Corning | industrial | corning.com | | mba
+Dow | industrial | dow.com | | mba
+DuPont | industrial | dupont.com | | mba
+LyondellBasell | industrial | lyondellbasell.com | |
+Eastman Chemical | industrial | eastman.com | |
+Celanese | industrial | celanese.com | |
+PPG Industries | industrial | ppg.com | | mba
+Sherwin-Williams | industrial | sherwin-williams.com | | mba
+Air Products | industrial | airproducts.com | |
+Linde | industrial | linde.com | |
+International Paper | industrial | internationalpaper.com | |
+Ball Corporation | industrial | ball.com | |
+Crown Holdings | industrial | crowncork.com | |
+Owens Corning | industrial | owenscorning.com | |
+Nucor | industrial | nucor.com | |
+Steel Dynamics | industrial | steeldynamics.com | |
+Alcoa | industrial | alcoa.com | |
+Ford Motor | industrial | ford.com | | mba
+General Motors | industrial | gm.com | | mba
+Stellantis | industrial | stellantis.com | | mba
+Toyota North America | industrial | toyota.com | | mba
+Honda North America | industrial | honda.com | |
+Hyundai Motor America | industrial | hyundaiusa.com | |
+Nissan North America | industrial | nissanusa.com | |
+Harley-Davidson | industrial | harley-davidson.com | |
+Polaris | industrial | polaris.com | |
+PACCAR | industrial | paccar.com | |
+BorgWarner | industrial | borgwarner.com | |
+Aptiv | industrial | aptiv.com | |
+Lear | industrial | lear.com | |
+Goodyear | industrial | goodyear.com | |
+Generac | industrial | generac.com | |
+Lennox | industrial | lennox.com | |
+Masco | industrial | masco.com | |
+Mohawk Industries | industrial | mohawkind.com | |
+Graco | industrial | graco.com | |
+Hubbell | industrial | hubbell.com | |
+Schneider Electric | industrial | se.com | | mba
+ABB | industrial | abb.com | |
+Bosch USA | industrial | bosch.us | |
+Danfoss | industrial | danfoss.com | |
+Chevron | industrial | chevron.com | | mba
+ExxonMobil | industrial | exxonmobil.com | | mba
+ConocoPhillips | industrial | conocophillips.com | |
+Shell USA | industrial | shell.us | |
+BP America | industrial | bp.com | |
+Phillips 66 | industrial | phillips66.com | |
+Marathon Petroleum | industrial | marathonpetroleum.com | |
+Valero | industrial | valero.com | |
+NextEra Energy | industrial | nexteraenergy.com | | mba
+Duke Energy | industrial | duke-energy.com | | mba
+Southern Company | industrial | southerncompany.com | |
+Dominion Energy | industrial | dominionenergy.com | |
+Exelon | industrial | exeloncorp.com | |
+PG&E | industrial | pge.com | |
+Edison International | industrial | edison.com | |
+Sempra | industrial | sempra.com | |
+Enphase Energy | industrial | enphase.com | |
+First Solar | industrial | firstsolar.com | |
+Sunrun | industrial | sunrun.com | |
+Fluence Energy | industrial | fluenceenergy.com | |
+Weyerhaeuser | industrial | weyerhaeuser.com | |
+Westinghouse | industrial | westinghousenuclear.com | |
+Jacobs | industrial | jacobs.com | |
+AECOM | industrial | aecom.com | |
+Fluor | industrial | fluor.com | |
+Kiewit | industrial | kiewit.com | |
+Vulcan Materials | industrial | vulcanmaterials.com | |
+Martin Marietta | industrial | martinmarietta.com | |
+Applied Industrial Technologies | industrial | applied.com | |
+W.W. Grainger | industrial | grainger.com | | mba
+Fastenal | industrial | fastenal.com | |
+MSC Industrial | industrial | mscdirect.com | |
+WESCO | industrial | wesco.com | |
+Arrow Electronics | tech | arrow.com | |
+Avnet | tech | avnet.com | |
+TE Connectivity | industrial | te.com | |
+Amphenol | industrial | amphenol.com | |
+Jabil | industrial | jabil.com | |
+Flex | industrial | flex.com | |
+Sanmina | industrial | sanmina.com | |
+Keysight | tech | keysight.com | |
+Zebra Technologies | tech | zebra.com | |
+Garmin | tech | garmin.com | |
+Trimble | tech | trimble.com | |
+Motorola Solutions | tech | motorolasolutions.com | wd:motorolasolutions.wd5.myworkdayjobs.com/motorolasolutions/Careers |
+Albemarle | industrial | albemarle.com | |
+Mosaic | industrial | mosaicco.com | |
+Corteva | industrial | corteva.com | | mba
+Nutrien | industrial | nutrien.com | |
+FMC Corporation | industrial | fmc.com | |
+
+# --- Logistics, transportation, travel ---
+UPS | logistics | ups.com | | mba
+DHL Supply Chain | logistics | dhl.com | |
+XPO | logistics | xpo.com | |
+GXO Logistics | logistics | gxo.com | |
+C.H. Robinson | logistics | chrobinson.com | | mba
+J.B. Hunt | logistics | jbhunt.com | |
+Ryder | logistics | ryder.com | |
+Old Dominion Freight Line | logistics | odfl.com | |
+Expeditors | logistics | expeditors.com | |
+Union Pacific | logistics | up.com | | mba
+BNSF | logistics | bnsf.com | |
+CSX | logistics | csx.com | |
+Norfolk Southern | logistics | norfolksouthern.com | |
+Maersk | logistics | maersk.com | |
+Penske | logistics | penske.com | |
+Uber Freight | logistics | uberfreight.com | |
+project44 | logistics | project44.com | gh:project44 |
+Shipbob | logistics | shipbob.com | |
+Delta Air Lines | travel | delta.com | | mba
+United Airlines | travel | united.com | | mba
+American Airlines | travel | aa.com | | mba
+Southwest Airlines | travel | southwest.com | | mba
+Alaska Airlines | travel | alaskaair.com | | mba
+JetBlue | travel | jetblue.com | | mba
+Hawaiian Airlines | travel | hawaiianairlines.com | |
+Marriott International | travel | marriott.com | | mba
+Hilton | travel | hilton.com | | mba
+Hyatt | travel | hyatt.com | | mba
+IHG Hotels | travel | ihg.com | |
+Wyndham Hotels | travel | wyndhamhotels.com | |
+Choice Hotels | travel | choicehotels.com | |
+Royal Caribbean | travel | royalcaribbeangroup.com | |
+Carnival | travel | carnivalcorp.com | |
+Norwegian Cruise Line | travel | nclhltd.com | |
+Hertz | travel | hertz.com | |
+Avis Budget | travel | avisbudgetgroup.com | |
+Enterprise Mobility | travel | enterprisemobility.com | |
+Sabre | travel | sabre.com | |
+Amadeus North America | travel | amadeus.com | |
+Kayak | travel | kayak.com | gh:kayak |
+Hopper | travel | hopper.com | |
+Vacasa | travel | vacasa.com | |
+Vrbo | travel | vrbo.com | |
+Las Vegas Sands | travel | sands.com | |
+MGM Resorts | travel | mgmresorts.com | | mba
+Caesars Entertainment | travel | caesars.com | |
+Six Flags | travel | sixflags.com | |
+Vail Resorts | travel | vailresorts.com | |
+
+# --- Telecom ---
+Verizon | telecom | verizon.com | | mba
+AT&T | telecom | att.com | | mba
+T-Mobile | telecom | t-mobile.com | wd:tmobile.wd1.myworkdayjobs.com/tmobile/External | mba
+Comcast | telecom | comcast.com | wd:comcast.wd5.myworkdayjobs.com/comcast/Comcast_Careers | mba
+Charter Communications | telecom | spectrum.com | |
+Cox Enterprises | telecom | coxenterprises.com | |
+Frontier Communications | telecom | frontier.com | |
+Dish Network | telecom | dish.com | |
+Altice USA | telecom | alticeusa.com | |
+US Cellular | telecom | uscellular.com | |
+Zayo | telecom | zayo.com | |
+Crown Castle | telecom | crowncastle.com | |
+American Tower | telecom | americantower.com | |
+Ericsson North America | telecom | ericsson.com | |
+Nokia | telecom | nokia.com | |
+Ciena | telecom | ciena.com | |
+
+# --- Media, entertainment, gaming ---
+Disney | media_gaming | disney.com | wd:disney.wd5.myworkdayjobs.com/disneycareer/disneycareer | mba
+Warner Bros. Discovery | media_gaming | wbd.com | | mba
+Paramount | media_gaming | paramount.com | | mba
+NBCUniversal | media_gaming | nbcuniversal.com | | mba
+Fox Corporation | media_gaming | foxcorporation.com | |
+Sony Pictures | media_gaming | sonypictures.com | |
+Lionsgate | media_gaming | lionsgate.com | |
+iHeartMedia | media_gaming | iheartmedia.com | |
+SiriusXM | media_gaming | siriusxm.com | |
+Roku | media_gaming | roku.com | gh:roku |
+The New York Times | media_gaming | nytco.com | gh:thenewyorktimes |
+Conde Nast | media_gaming | condenast.com | |
+Hearst | media_gaming | hearst.com | |
+News Corp | media_gaming | newscorp.com | |
+Gannett | media_gaming | gannett.com | |
+Vox Media | media_gaming | voxmedia.com | gh:voxmedia |
+BuzzFeed | media_gaming | buzzfeed.com | |
+Peacock | media_gaming | peacocktv.com | |
+Hulu | media_gaming | hulu.com | |
+ESPN | media_gaming | espn.com | |
+Live Nation | media_gaming | livenationentertainment.com | |
+Endeavor | media_gaming | endeavorco.com | |
+NBA | media_gaming | nba.com | |
+NFL | media_gaming | nfl.com | |
+MLB | media_gaming | mlb.com | |
+Scopely | media_gaming | scopely.com | gh:scopely |
+Niantic | media_gaming | nianticlabs.com | gh:niantic |
+Bungie | media_gaming | bungie.net | gh:bungie |
+Square Enix | media_gaming | square-enix.com | |
+Ubisoft | media_gaming | ubisoft.com | sr:Ubisoft2 |
+Warner Bros Games | media_gaming | wbgames.com | |
+Microsoft Xbox | media_gaming | xbox.com | eightfold:apply.careers.microsoft.com#microsoft.com |
+Playstation | media_gaming | playstation.com | |
+Pokemon Company International | media_gaming | pokemon.com | |
+
+# --- Consulting / strategy employers with MBA summer programs ---
+McKinsey & Company | consulting | mckinsey.com | | mba
+Boston Consulting Group | consulting | bcg.com | | mba
+Bain & Company | consulting | bain.com | | mba
+Deloitte | consulting | deloitte.com | | mba
+PwC | consulting | pwc.com | | mba
+EY | consulting | ey.com | | mba
+KPMG | consulting | kpmg.com | | mba
+Kearney | consulting | kearney.com | | mba
+Oliver Wyman | consulting | oliverwyman.com | | mba
+L.E.K. Consulting | consulting | lek.com | | mba
+Strategy& | consulting | strategyand.pwc.com | | mba
+Alvarez & Marsal | consulting | alvarezandmarsal.com | | mba
+AlixPartners | consulting | alixpartners.com | | mba
+ZS Associates | consulting | zs.com | | mba
+Huron Consulting | consulting | huronconsultinggroup.com | |
+Guidehouse | consulting | guidehouse.com | |
+Booz Allen Hamilton | consulting | boozallen.com | |
+Simon-Kucher | consulting | simon-kucher.com | | mba
+Roland Berger | consulting | rolandberger.com | |
+Arthur D. Little | consulting | adlittle.com | |
+Putnam Associates | consulting | putassoc.com | |
+Clarkston Consulting | consulting | clarkstonconsulting.com | |
+West Monroe | consulting | westmonroe.com | |
+Slalom | consulting | slalom.com | |
+Metis Strategy | consulting | metisstrategy.com | |
+BCG Inverto | consulting | inverto.com | |
+
+# --- More tech / marketplace / e-commerce employers that hire MBA interns ---
+Amazon Web Services | tech | aws.amazon.com | custom:amazon |
+Whole Foods Market | retail | wholefoodsmarket.com | custom:amazon |
+Zappos | retail | zappos.com | |
+Walmart Global Tech | tech | walmart.com | |
+Sam's Club | retail | samsclub.com | |
+Rakuten Rewards | tech | rakuten.com | |
+Honey PayPal | tech | joinhoney.com | |
+Klarna | finserv | klarna.com | |
+Afterpay | finserv | afterpay.com | |
+Marqeta | finserv | marqeta.com | |
+Square | finserv | squareup.com | |
+Cash App | finserv | cash.app | |
+Mercury | finserv | mercury.com | ashby:mercury |
+Wealthfront | finserv | wealthfront.com | |
+Betterment | finserv | betterment.com | |
+Acorns | finserv | acorns.com | |
+Navan | travel | navan.com | |
+Expensify | tech | expensify.com | |
+Bill.com | finserv | bill.com | |
+Coupa | tech | coupa.com | |
+Procore | tech | procore.com | |
+Smartsheet | tech | smartsheet.com | |
+Tableau | tech | tableau.com | |
+Qualtrics | tech | qualtrics.com | |
+ZoomInfo | tech | zoominfo.com | |
+Gong | tech | gong.io | |
+Outreach | tech | outreach.io | |
+Amplitude | tech | amplitude.com | |
+Braze | tech | braze.com | gh:braze |
+Sprinklr | tech | sprinklr.com | |
+Zendesk | tech | zendesk.com | |
+Freshworks | tech | freshworks.com | |
+ServiceTitan | tech | servicetitan.com | gh:servicetitan |
+Rubrik | tech | rubrik.com | gh:rubrik |
+Cohesity | tech | cohesity.com | gh:cohesity |
+Confluent | tech | confluent.io | ashby:confluent |
+HashiCorp | tech | hashicorp.com | |
+GitLab | tech | gitlab.com | gh:gitlab |
+GitHub | tech | github.com | eightfold:apply.careers.microsoft.com#microsoft.com |
+Vercel | tech | vercel.com | gh:vercel |
+Netlify | tech | netlify.com | |
+Miro | tech | miro.com | gh:realtimeboardglobal |
+Calendly | tech | calendly.com | gh:calendly |
+Lattice | tech | lattice.com | |
+Deel | tech | deel.com | ashby:deel |
+Remote | tech | remote.com | |
+Glean | tech | glean.com | gh:gleanwork |
+Perplexity | tech | perplexity.ai | ashby:perplexity |
+Cohere | tech | cohere.com | ashby:cohere |
+Character.AI | tech | character.ai | |
+Hugging Face | tech | huggingface.co | |
+Runway | tech | runwayml.com | |
+Jasper | tech | jasper.ai | |
+Mistral US | tech | mistral.ai | |
+xAI | tech | x.ai | gh:xai |
+Aurora Innovation | tech | aurora.tech | |
+Zoox | tech | zoox.com | custom:amazon |
+Joby Aviation | industrial | jobyaviation.com | gh:jobyaviation |
+Archer Aviation | industrial | archer.com | |
+Relativity Space | industrial | relativityspace.com | |
+Planet Labs | tech | planet.com | |
+Lime | tech | li.me | |
+Turo | travel | turo.com | |
+Getaround | travel | getaround.com | |
+Compass | tech | compass.com | |
+Redfin | tech | redfin.com | |
+Realtor.com | tech | realtor.com | |
+CoStar Group | tech | costargroup.com | |
+Houzz | tech | houzz.com | |
+Angi | tech | angi.com | |
+BarkBox | retail | bark.co | |
+Rover | tech | rover.com | |
+EzCater | tech | ezcater.com | gh:ezcater |
+Olo | tech | olo.com | |
+Lightspeed | tech | lightspeedhq.com | |
+BigCommerce | tech | bigcommerce.com | |
+Salesforce Slack | tech | slack.com | |
+Apple Retail | retail | apple.com | |
+Visa Cybersource | finserv | cybersource.com | |

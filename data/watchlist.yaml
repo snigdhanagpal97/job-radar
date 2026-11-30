@@ -1,0 +1,4 @@
+# Companies that must poll successfully, and specific roles the coverage report must find.
+sanity: [Amazon, DoorDash, Cloudflare]
+known_roles:
+  - {label: Amazon MBA intern, company: amazon, title_regex: "mba.*intern|intern.*mba", location_regex: null}

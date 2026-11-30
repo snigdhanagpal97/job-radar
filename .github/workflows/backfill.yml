@@ -1,0 +1,44 @@
+name: backfill
+# Run once by hand: full backlog of current openings -> backlog.csv + coverage.md (artifact), marks everything seen,
+# then emails one [SAMPLE] digest built from the backlog's most recent day so you can review the format.
+on:
+  workflow_dispatch:
+    inputs:
+      sample:
+        description: "Also send the sample digest"
+        type: boolean
+        default: true
+concurrency:
+  group: radar-state
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    env:
+      RADAR_EMAIL: ${{ vars.RADAR_EMAIL }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_private.py
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: scripts/state.sh pull
+      - name: Backfill
+        run: python -m radar backfill
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      - name: Sample digest
+        if: inputs.sample
+        run: python -m radar digest --sample --force --hours 24
+        env: { GMAIL_APP_PASSWORD: "${{ secrets.GMAIL_APP_PASSWORD }}" }
+      - run: scripts/state.sh push
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: backfill-output, path: out/, retention-days: 30 }

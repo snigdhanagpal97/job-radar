@@ -1,0 +1,5 @@
+# Companies and roles you have already applied to. The backlog sheet flags matches as "don't re-apply".
+# A company alone flags every role there; add `roles:` with title substrings to be specific.
+applied:
+  - {company: Example Corp}
+  - {company: Sample Inc, roles: ["Product Manager Intern"]}

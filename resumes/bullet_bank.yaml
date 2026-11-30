@@ -1,0 +1,34 @@
+# EXAMPLE bullet bank for a fictional candidate. Replace with your own; keep the same structure.
+# fit: T = tech, S = strategy/consulting, O = ops. unverified: true = a figure you have not confirmed yet.
+rules:
+  max_swaps: 3
+  never_combine:          # bullets that must never appear on one resume together
+    - [C2, D1]
+  banned_topics:          # work that must never be attributed to you
+    - teammate-owned pricing model (example)
+  banned_patterns:        # regexes; a suggested swap whose reason matches is dropped
+    - teammate[- ]owned
+bullets:
+  - {code: A4, group: "Control tower", fit: [S, O], text: "Partnered with the operations lead to redesign an order control tower, cutting manual review to 15% of daily orders."}
+  - {code: A5, group: "Control tower", fit: [T], text: "Prototyped and shipped an order control tower, cutting manual review to 15% of daily orders."}
+  - {code: B4, group: "Root cause tool", fit: [T], text: "Shipped a rules engine with an LLM assistant that cut stockout root-cause analysis from hours to minutes."}
+  - {code: B5, group: "Root cause tool", fit: [S, O], text: "Program-managed a cross-functional effort to automate stockout root-cause analysis for 50+ managers."}
+  - {code: C2, group: "Allocation", fit: [T, O], unverified: true, note: "Capacity figure not yet confirmed.", text: "Replaced sales-rate replenishment with a sell-through allocation model, lifting availability 4%."}
+  - {code: D1, group: "Assortment", fit: [T, S, O], text: "Led assortment rationalization across 8,000 SKUs with under 1% conversion loss."}
+  - {code: E2, group: "Markdowns", fit: [T], text: "Cut daily write-offs 30% by owning an hourly markdown engine within category margin floors."}
+  - {code: E4, group: "Markdowns", fit: [S, O], text: "Developed a markdown optimization program for perishables, cutting daily write-offs 30%."}
+  - {code: F1, group: "Pricing", fit: [S, O], text: "Owned a dynamic pricing engine recommending prices within margin floors, lifting margins 3pts."}
+  - {code: F2, group: "Pricing", fit: [S, O], unverified: true, note: "Margin figure differs from F1.", text: "Owned a dynamic pricing engine recommending prices within margin floors, lifting margins 6%."}
+  - {code: FE1, group: "Pricing", fit: [T], text: "Owned pricing and markdown engines for perishables, lifting margins 3pts."}
+  - {code: G5, group: "Recommendations", fit: [T, S, O], text: "Designed and A/B tested cart-affinity recommendations, lifting add-to-cart from 14% to 20%."}
+  - {code: H2, group: "Search", fit: [T, S], text: "Lifted search-to-cart from 30% to 38% by reframing a stockout complaint as a discovery gap."}
+  - {code: I2, group: "Aging inventory", fit: [S, T], text: "Recovered $90K by building tracking that flagged aging inventory before it lost value."}
+  - {code: J3, group: "Seasonal planning", fit: [T, S, O], text: "Rebuilt holiday demand planning using search as a leading signal, cutting stockouts up to 60%."}
+  - {code: K1, group: "Search signals", fit: [T, S, O], text: "Improved search conversion 9% with keyword spike detection that triggered early ordering."}
+  - {code: L5, group: "Lifecycle", fit: [T, S], text: "Launched a lifecycle marketing engine with milestone incentives, reactivating 40% of lapsed users."}
+  - {code: M1, group: "Replenishment", fit: [O], text: "Optimized replenishment cycles, reducing warehouse inventory by one day of sales."}
+  - {code: P1c, group: "Founder", fit: [T, S, O], text: "Founded a small food brand and owned its P&L, scaling to $5K monthly revenue."}
+  - {code: P2, group: "Founder", fit: [T, S, O], text: "Negotiated vendor terms and ran retention campaigns that grew repeat purchases."}
+  - {code: X2, group: "Projects", fit: [T, S, O], text: "Independent Project: built an AI shopping assistant prototype from 2,000 customer reviews."}
+  - {code: Y1, group: "Projects", fit: [T], text: "Independent Project: audited a recommendation system on a public ratings dataset."}
+skills_lines: []

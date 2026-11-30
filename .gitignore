@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/radar.db
+data/radar.db-*
+out/
+out_*.log
+.DS_Store

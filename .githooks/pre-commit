@@ -1,0 +1,5 @@
+#!/bin/sh
+# Block commits that touch resumes/ unless the GitHub repo is confirmed private.
+if git diff --cached --name-only | grep -q '^resumes/'; then
+  python3 scripts/check_private.py || exit 1
+fi

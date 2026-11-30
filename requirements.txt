@@ -1,0 +1,5 @@
+httpx==0.29.0
+PyYAML==6.0.4
+anthropic==2.14.0
+python-dateutil==4.0.0
+pytest==9.2.0

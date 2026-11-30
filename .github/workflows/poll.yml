@@ -1,0 +1,46 @@
+name: poll
+# Every 3 hours: poll all sources, classify and advise new roles. Digest is built in digest.yml.
+on:
+  schedule:
+    - cron: "17 0,3,6,12,15,18,21 * * *"   # every 3h; the 09:xx slot is covered by the digest run's own poll
+  workflow_dispatch:
+concurrency:
+  group: radar-state   # poll, digest and backfill never write the state DB at the same time
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  poll:
+    # Schedules stay off until you approve the sample digest: set repo variable RADAR_ENABLED=true.
+    if: github.event_name != 'schedule' || vars.RADAR_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    env:
+      RADAR_EMAIL: ${{ vars.RADAR_EMAIL }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse to run if the repo is public
+        run: python3 scripts/check_private.py
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: scripts/state.sh pull
+      - name: Poll, classify, advise
+        run: python -m radar run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      - name: Fallback digest (sends only if today's digest has not gone out; GitHub cron can skip runs)
+        run: python -m radar digest --send
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: daily-csv, path: out/job_radar_*.csv, retention-days: 90, if-no-files-found: ignore, overwrite: true }
+      - run: scripts/state.sh push
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: radar-db, path: data/radar.db, retention-days: 5, overwrite: true }

@@ -1,0 +1,29 @@
+name: detect
+# Weekly (Saturday) re-detection of each company's ATS, and Workday verification from GitHub's IPs.
+on:
+  schedule:
+    - cron: "0 14 * * 6"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  detect:
+    # Schedules stay off until you approve the sample digest: set repo variable RADAR_ENABLED=true.
+    if: github.event_name != 'schedule' || vars.RADAR_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    env:
+      RADAR_EMAIL: ${{ vars.RADAR_EMAIL }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_private.py
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: python -m radar detect
+      - name: Commit updated universe
+        run: |
+          git config user.name job-radar; git config user.email job-radar@users.noreply.github.com
+          git add radar/universe/companies.yaml
+          git diff --cached --quiet || (git commit -m "detect: refresh company universe" && git push)
